@@ -1,4 +1,3 @@
-// app/bag/page.tsx
 "use client";
 
 import { useState } from "react";
@@ -320,13 +319,12 @@ export default function BagPage() {
 
                   {/* Checkout Button */}
                   <div className="mt-6">
-                    <button
-                      type="button"
-                      onClick={() => alert("Proceeding to secure checkout...")}
-                      className="w-full bg-[#4A543E] py-4 text-[12px] font-medium tracking-[0.02em] text-[#FAF8F5] transition-colors hover:bg-[#3B4431]"
+                    <Link
+                      href="/checkout"
+                      className="block w-full bg-[#4A543E] py-4 text-center text-[12px] font-medium tracking-[0.02em] text-[#FAF8F5] transition-colors hover:bg-[#3B4431]"
                     >
                       Continue to secure checkout
-                    </button>
+                    </Link>
                   </div>
 
                   <p className="mt-4 text-center text-[11px] text-[#7D7870]">

@@ -74,7 +74,7 @@ export default function NavbarCategorySection() {
 
             {/* Account */}
             <Link
-              href="/account"
+              href="/sign-in"
               className="hidden sm:flex items-center gap-1.5 hover:text-gray-600 transition-colors"
             >
               <User size={15} strokeWidth={1.75} />
