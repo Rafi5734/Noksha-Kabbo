@@ -21,7 +21,7 @@ export default function BrandStorySection({
   headingLine2 = "Worn with feeling.",
   description = "Our imagined atelier begins with a sketch and a question: will you still love this tomorrow? We favour considered proportions, tactile finishes and honest material descriptions.",
   ctaLabel = "Meet Aurel",
-  ctaHref = "/about",
+  ctaHref = "/our-story",
   materialsSummary = "Solid gold · Gold vermeil · Sterling silver",
   craftNote = "Clearly described, piece by piece.",
   imageSrc = "https://images.unsplash.com/photo-1697713465161-d872b22723a2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",

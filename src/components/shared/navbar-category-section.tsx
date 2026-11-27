@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Search, User, Heart, ShoppingBag, Menu, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 
 const categories = [
   { name: "New arrivals", href: "/new-arrivals" },
@@ -18,141 +18,107 @@ const categories = [
 export default function NavbarCategorySection() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="w-full bg-[#FAF7F2] text-gray-800 font-sans border-b border-gray-200/60 sticky top-0 z-50">
-      {/* 1. Top Announcement Bar */}
-      <div className="border-b border-gray-200/60 text-center py-2 text-[11px] uppercase tracking-[0.18em] text-gray-600 font-medium">
-        COMPLIMENTARY UK DELIVERY ON ORDERS £150+
-      </div>
+    <header className="sticky top-0 z-50 w-full border-b border-[#ded8cf] bg-[#FAF8F5]/95 text-[#211e1b] shadow-[0_1px_0_rgba(33,30,27,0.02)] backdrop-blur-md">
+      <p className="border-b border-[#e7e1d8] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.16em] text-[#766d63] sm:text-[11px] sm:tracking-[0.18em]">
+        Complimentary UK delivery on orders £150+
+      </p>
 
-      {/* 2. Main Navbar Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 relative">
-          {/* Mobile Menu Button */}
-          <div className="flex items-center lg:hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-3 sm:h-20">
+          <div className="flex items-center">
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-gray-700 hover:text-black p-1 focus:outline-none"
-              aria-label="Toggle Navigation Menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-controls="mobile-navigation"
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-[#211e1b] transition-colors hover:bg-[#eee9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] lg:hidden"
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={21} strokeWidth={1.6} /> : <Menu size={21} strokeWidth={1.6} />}
             </button>
-          </div>
-
-          {/* Left Tagline (Desktop) */}
-          <div className="hidden lg:flex items-center flex-1">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-gray-600 font-medium">
-              FINE JEWELLERY, EVERY DAY
+            <span className="ml-2 hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[#766d63] lg:inline">
+              Fine jewellery, every day
             </span>
           </div>
 
-          {/* Center Brand Logo */}
-          <div className="flex-1 lg:flex-none text-center">
-            <Link
-              href="/"
-              className="font-serif text-3xl sm:text-4xl tracking-[0.25em] text-gray-900 uppercase font-normal inline-block hover:opacity-95 transition-opacity"
-            >
-              AUREL
-            </Link>
-          </div>
+          <Link
+            href="/"
+            aria-label="Aurel home"
+            className="font-serif text-[27px] font-normal uppercase tracking-[0.2em] text-[#211e1b] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#535D40] sm:text-4xl sm:tracking-[0.25em]"
+          >
+            Aurel
+          </Link>
 
-          {/* Right Action Items */}
-          <div className="flex items-center justify-end flex-1 space-x-5 text-xs sm:text-sm tracking-wide">
-            {/* Search */}
-            <Link
-              href="/search"
-              aria-label="Search jewellery"
-              className="flex items-center gap-1.5 hover:text-gray-600 transition-colors"
-            >
-              <Search
-                size={15}
-                strokeWidth={1.75}
-                className="hidden sm:inline"
-              />
-              <span>Search</span>
+          <div className="flex items-center justify-end gap-1 text-[11px] sm:gap-4 sm:text-xs">
+            <Link href="/search" aria-label="Search jewellery" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm transition-colors hover:bg-[#eee9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] sm:min-w-0 sm:px-1">
+              <Search size={16} strokeWidth={1.6} />
+              <span className="hidden sm:inline">Search</span>
             </Link>
-
-            {/* Account */}
-            <Link
-              href="/sign-in"
-              className="hidden sm:flex items-center gap-1.5 hover:text-gray-600 transition-colors"
-            >
-              <User size={15} strokeWidth={1.75} />
-              <span>Account</span>
+            <Link href="/sign-in" aria-label="Your account" className="hidden min-h-11 items-center gap-1.5 rounded-sm px-1 transition-colors hover:bg-[#eee9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] sm:inline-flex">
+              <User size={16} strokeWidth={1.6} />
+              <span className="hidden md:inline">Account</span>
             </Link>
-
-            {/* Wishlist */}
-            <Link
-              href="/wishlist"
-              className="flex items-center gap-1.5 hover:text-gray-600 transition-colors"
-            >
-              <Heart size={15} strokeWidth={1.75} />
-              <span className="font-normal">4</span>
+            <Link href="/wishlist" aria-label="Wishlist, 4 saved items" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-sm transition-colors hover:bg-[#eee9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] sm:min-w-0 sm:px-1">
+              <Heart size={16} strokeWidth={1.6} />
+              <span aria-hidden="true">4</span>
             </Link>
-
-            {/* Bag */}
-            <Link
-              href="/bag"
-              className="flex items-center gap-1.5 hover:text-gray-600 transition-colors"
-            >
-              <ShoppingBag
-                size={15}
-                strokeWidth={1.75}
-                className="hidden sm:inline"
-              />
-              <span>Bag</span>
-              <span className="font-normal">2</span>
+            <Link href="/bag" aria-label="Shopping bag, 2 items" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-sm transition-colors hover:bg-[#eee9e1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] sm:min-w-0 sm:px-1">
+              <ShoppingBag size={16} strokeWidth={1.6} />
+              <span className="hidden md:inline">Bag</span>
+              <span aria-hidden="true">2</span>
             </Link>
           </div>
         </div>
       </div>
 
-      {/* 3. Categories Navigation Bar (Desktop) */}
-      <nav className="hidden lg:block border-t border-gray-200/40 py-3.5">
-        <ul className="flex items-center justify-center space-x-8 text-sm font-light tracking-wide text-gray-700">
-          {categories.map((item) => (
-            <li key={item.name}>
-              <Link
-                href={item.href}
-                className="hover:text-black transition-colors duration-200 py-1"
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* 4. Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-gray-200/70 bg-[#FAF7F2] px-6 py-6 space-y-4 shadow-lg transition-all">
-          <div className="text-xs uppercase tracking-widest text-gray-500 mb-2">
-            FINE JEWELLERY, EVERY DAY
-          </div>
-          <ul className="space-y-3.5 text-base font-light text-gray-800">
-            {categories.map((item) => (
-              <li key={item.name}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block hover:text-black transition-colors"
-                >
+      <nav aria-label="Primary navigation" className="hidden border-t border-[#e7e1d8] lg:block">
+        <ul className="mx-auto flex max-w-7xl items-center justify-center gap-x-8 px-8 py-3 text-[13px] tracking-wide text-[#5e574f]">
+          {categories.map((item) => {
+            const current = false;
+            return (
+              <li key={item.href}>
+                <Link href={item.href} aria-current={current ? "page" : undefined} className={`relative inline-flex py-2 transition-colors hover:text-[#211e1b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#535D40] ${current ? "text-[#211e1b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[#535D40]" : ""}`}>
                   {item.name}
                 </Link>
               </li>
-            ))}
-          </ul>
-          <div className="pt-4 border-t border-gray-200/60 flex flex-col space-y-3 text-sm text-gray-700">
-            <Link
-              href="/account"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2"
-            >
-              <User size={16} />
-              <span>Account</span>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {mobileMenuOpen && (
+        <>
+          <button type="button" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 top-[102px] z-10 bg-[#211e1b]/20 lg:hidden" />
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className="relative z-20 border-t border-[#e7e1d8] bg-[#FAF8F5] px-5 py-5 shadow-lg lg:hidden">
+            <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em] text-[#766d63]">Fine jewellery, every day</p>
+            <ul className="grid gap-1 sm:grid-cols-2">
+              {categories.map((item) => {
+                const current = false;
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} onClick={() => setMobileMenuOpen(false)} aria-current={current ? "page" : undefined} className={`block border-b border-[#e7e1d8] px-1 py-3 text-[14px] transition-colors hover:text-[#535D40] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40] ${current ? "font-medium text-[#535D40]" : "text-[#211e1b]"}`}>
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link href="/sign-in" onClick={() => setMobileMenuOpen(false)} className="mt-5 flex items-center gap-2 border-t border-[#e7e1d8] pt-5 text-[13px] text-[#5e574f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#535D40]">
+              <User size={16} strokeWidth={1.6} />
+              Account
             </Link>
-          </div>
-        </div>
+          </nav>
+        </>
       )}
     </header>
   );
